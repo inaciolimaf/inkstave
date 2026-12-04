@@ -91,7 +91,8 @@ const dict: Dict = {
     rotate: "Renovar",
     rotateLabel: "Renovar o link de {{role}}",
     shownOnce: "Por segurança, o link é mostrado só uma vez. Renove para obter um novo.",
-    editorDescription: "Copie um link para compartilhá-lo. Só o proprietário pode ativar ou desativar links.",
+    editorDescription:
+      "Ative um link e copie para compartilhar. Só o proprietário pode desativar ou renovar links.",
     askOwner: "Este link foi criado antes de ser possível copiá-lo. Peça ao proprietário para renová-lo.",
     rotateConfirm: {
       title: "Renovar o link de {{role}}?",

@@ -150,7 +150,7 @@ async def test_link_cannot_grant_owner(
     assert r.status_code == 422
 
 
-async def test_editor_copies_links_but_cannot_manage_them(
+async def test_editor_copies_and_turns_on_links_but_cannot_rotate_or_turn_off(
     async_client: AsyncClient, db_session: AsyncSession, enqueuer: FakeInviteEnqueuer
 ) -> None:
     _, owner_h = await _auth(db_session)
@@ -162,6 +162,8 @@ async def test_editor_copies_links_but_cannot_manage_them(
     listed = (await async_client.get(url, headers=bob_h)).json()
     assert [(item["role"], item["url"]) for item in listed] == [("viewer", link["url"])]
     r = await async_client.post(url, json={"role": "editor"}, headers=bob_h)
+    assert r.status_code == 201 and r.json()["url"].endswith(r.json()["token"])
+    r = await async_client.post(url, json={"role": "viewer"}, headers=bob_h)  # would rotate
     assert r.status_code == 403 and r.json()["error"]["type"] == "not_project_owner"
     r = await async_client.delete(f"{url}/{link['id']}", headers=bob_h)
     assert r.status_code == 403 and r.json()["error"]["type"] == "not_project_owner"
@@ -179,7 +181,7 @@ async def test_viewer_gets_403_and_stranger_gets_404(
 
     r = await async_client.get(url, headers=vic_h)
     assert r.status_code == 403 and r.json()["error"]["type"] == "cannot_invite"
-    for headers, status, error in ((vic_h, 403, "not_project_owner"), (eve_h, 404, "project_not_found")):
+    for headers, status, error in ((vic_h, 403, "cannot_invite"), (eve_h, 404, "project_not_found")):
         r = await async_client.post(url, json={"role": "editor"}, headers=headers)
         assert r.status_code == status
         assert r.json()["error"]["type"] == error

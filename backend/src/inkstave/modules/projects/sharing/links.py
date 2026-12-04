@@ -1,4 +1,4 @@
-"""Share links, project side (spec 116): owner and editors list them; the owner creates, rotates, turns off.
+"""Share links, project side (spec 116): owner and editors list and turn on; the owner rotates, turns off.
 
 A link grants one role to whoever opens it. Turning a link off, or rotating it, takes back exactly
 what that link granted: see :func:`_take_back`. These functions are transaction-bounded and raise
@@ -16,7 +16,7 @@ from inkstave.modules.auth import generate_token, hash_token
 from inkstave.modules.projects.models.membership import MembershipRole, MembershipStatus, ProjectMembership
 from inkstave.modules.projects.models.share_link import ProjectShareLink
 from inkstave.modules.projects.sharing.common import _now, detach_from_link, require_inviter, require_owner
-from inkstave.modules.projects.sharing.errors import ShareLinkNotFoundError
+from inkstave.modules.projects.sharing.errors import NotProjectOwnerError, ShareLinkNotFoundError
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
@@ -73,10 +73,13 @@ async def list_share_links(session: AsyncSession, project_id: UUID, actor_id: UU
 async def create_share_link(
     session: AsyncSession, project_id: UUID, actor_id: UUID, role: str
 ) -> tuple[ProjectShareLink, str]:
-    """Turn a link on, or rotate it when one is active. Returns the link and its raw token, once."""
-    await require_owner(session, project_id, actor_id)
+    """Turn a link on (owner or editor), or rotate an active one (owner). Returns it and its raw token."""
+    membership = await require_inviter(session, project_id, actor_id)
     previous = await _active_link_for_role(session, project_id, role)
     if previous is not None:
+        # Rotating takes back what the old link granted: only the owner may do that.
+        if membership.role != MembershipRole.owner:
+            raise NotProjectOwnerError()
         await _take_back(session, previous)
 
     raw_token = generate_token()

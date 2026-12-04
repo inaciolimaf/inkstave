@@ -1,4 +1,4 @@
-/** "Share with a link" section of the Share dialog: the owner manages the links, editors copy them (spec 116). */
+/** "Share with a link" section of the Share dialog: the owner manages the links, editors turn them on and copy them (spec 116). */
 import { useTranslation } from "react-i18next";
 
 import { QueryView } from "@/components/states";
@@ -20,7 +20,7 @@ interface LinkRowProps {
   link: ShareLink | undefined;
   url: string | undefined;
   busy: boolean;
-  /** Owner: turn on, off and rotate. Editor: copy only. */
+  /** Owner: turn on, off and rotate. Editor: turn on and copy only. */
   canManage: boolean;
   onToggle: (role: LinkRole, on: boolean, link: ShareLink | undefined) => void;
   onCopy: (url: string) => void;
@@ -36,7 +36,7 @@ function LinkRow({ role, link, url, busy, canManage, onToggle, onCopy, onRotate 
       <Switch
         id={id}
         checked={on}
-        disabled={busy || !canManage}
+        disabled={busy || (on && !canManage)}
         onCheckedChange={(checked) => onToggle(role, checked, link)}
       />
       <Label htmlFor={id} className="mr-auto min-w-0 font-normal">

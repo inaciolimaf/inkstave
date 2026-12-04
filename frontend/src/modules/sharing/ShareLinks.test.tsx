@@ -156,18 +156,27 @@ describe("Share with a link (editor)", () => {
     authUser.value = { id: "bob-1", display_name: "Bob" };
   });
 
-  it("copies the active link but cannot turn links on, off or rotate them", async () => {
+  it("copies the active link but cannot turn it off or rotate it", async () => {
     api.listShareLinks.mockResolvedValue([EDIT_LINK]);
     open();
 
     await userEvent.click(await screen.findByRole("button", { name: "Copy" }));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(EDIT_URL));
     expect(screen.getByRole("switch", { name: "Anyone with the link can edit" })).toBeDisabled();
-    expect(screen.getByRole("switch", { name: "Anyone with the link can view" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Rotate the editor link" })).toBeNull();
     expect(
-      screen.getByText("Copy a link to share it. Only the owner can turn links on or off."),
+      screen.getByText(
+        "Turn a link on and copy it to share. Only the owner can turn links off or rotate them.",
+      ),
     ).toBeInTheDocument();
+  });
+
+  it("turns a link on", async () => {
+    api.createShareLink.mockResolvedValue({ ...EDIT_LINK, role: "viewer", token: "t", url: "u" });
+    open();
+
+    await userEvent.click(await screen.findByRole("switch", { name: "Anyone with the link can view" }));
+    await waitFor(() => expect(api.createShareLink).toHaveBeenCalledWith("p1", "viewer"));
   });
 
   it("asks the owner to rotate a link listed without a URL", async () => {

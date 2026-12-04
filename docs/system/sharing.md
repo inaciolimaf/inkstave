@@ -16,7 +16,7 @@ share link (spec 116); the invitee or the link's opener becomes a member with th
 | `backend/src/inkstave/modules/projects/sharing` | Package: the sharing service, public surface in `__init__.py` |
 | `backend/src/inkstave/modules/projects/sharing/members.py` | List, change role, remove, leave, transfer ownership |
 | `backend/src/inkstave/modules/projects/sharing/invites.py` | Create, list, revoke, preview, accept, decline |
-| `backend/src/inkstave/modules/projects/sharing/links.py` | Share links, project side: list (owner or editor), create or rotate, turn off, and the takeback (owner) |
+| `backend/src/inkstave/modules/projects/sharing/links.py` | Share links, project side: list and turn on (owner or editor), rotate, turn off, and the takeback (owner) |
 | `backend/src/inkstave/modules/projects/sharing/link_join.py` | Share links, opener side: preview, join or upgrade |
 | `backend/src/inkstave/modules/projects/sharing/common.py` | `require_member`, `require_owner`, `membership_of`, `detach_from_link`, `MemberInfo` |
 | `backend/src/inkstave/modules/projects/sharing/errors.py` | Typed domain errors |
@@ -27,7 +27,7 @@ share link (spec 116); the invitee or the link's opener becomes a member with th
 | `backend/src/inkstave/modules/projects/models/invite.py` | `ProjectInvite`, `InviteRole`, `InviteStatus` |
 | `backend/src/inkstave/modules/projects/models/share_link.py` | `ProjectShareLink`, `ShareLinkRole` |
 | `frontend/src/modules/sharing` | Share dialog (invite form and pending invites for the owner and editors; an editor's revoke button shows only on invites they sent), accept page, `usePermissions`, `isReadOnly` |
-| `frontend/src/modules/sharing/ShareLinksSection.tsx` | "Share with a link" section of the dialog: the owner turns links on, off and rotates them, editors only copy; state in `useShareLinks.ts` |
+| `frontend/src/modules/sharing/ShareLinksSection.tsx` | "Share with a link" section of the dialog: the owner turns links on, off and rotates them, editors turn them on and copy; state in `useShareLinks.ts` |
 | `frontend/src/modules/sharing/JoinLinkPage.tsx` | Preview and Join for `/join/:token`; `alreadyHasAccess` in `access.ts` |
 | `frontend/src/routes/invite.tsx` | Route `/invite/:token`, behind `RequireAuth` |
 | `frontend/src/routes/join.tsx` | Route `/join/:token`, behind `RequireAuth` |
@@ -121,7 +121,7 @@ All routes require a bearer token. Errors use the standard envelope `{"error": {
 | `POST /api/v1/invites/{token}/accept` | Join the project | 403 `invite_email_mismatch`; 404 `invite_not_found`; 410 `invite_gone` |
 | `POST /api/v1/invites/{token}/decline` | Decline | 404 `invite_not_found`; 410 `invite_gone` |
 | `GET /api/v1/projects/{project_id}/share-links` | Active links, each with its join `url` (null when the token was not kept). Owner or editor | 403 `cannot_invite` (viewer); 404 `project_not_found` |
-| `POST /api/v1/projects/{project_id}/share-links` `{role}` | Turn a link on, or rotate it when one is active. 201 with the raw `token` and `url`. Owner only | 403 `not_project_owner`; 404 `project_not_found`; 422 `validation_error` |
+| `POST /api/v1/projects/{project_id}/share-links` `{role}` | Turn a link on (owner or editor), or rotate it when one is active (owner only). 201 with the raw `token` and `url` | 403 `cannot_invite` (viewer), `not_project_owner` (editor rotating); 404 `project_not_found`; 422 `validation_error` |
 | `DELETE /api/v1/projects/{project_id}/share-links/{link_id}` | Turn a link off. Owner only | 403 `not_project_owner`; 404 `project_not_found`, `share_link_not_found` |
 | `GET /api/v1/share-links/{token}` | Preview: project name, owner name, role, `already_member_role`. Rate limited (`RATE_LIMIT_SHARE_LINK`) | 404 `share_link_not_found` |
 | `POST /api/v1/share-links/{token}/join` | Join, or upgrade. Returns `project_id` and the resulting `role`. Rate limited | 404 `share_link_not_found` |
@@ -141,7 +141,7 @@ an empty set.
 | `project_write` (rename, settings) | yes | no | no |
 | `project_delete` | yes | no | no |
 | `project_share` | yes | no | no |
-| `member_invite` (invite by e-mail, list pending invites, revoke own, list and copy share links) | yes | yes | no |
+| `member_invite` (invite by e-mail, list pending invites, revoke own, list, copy and turn on share links) | yes | yes | no |
 | `doc_read` | yes | yes | yes |
 | `doc_write` | yes | yes | no |
 | `file_read` | yes | yes | yes |
@@ -247,7 +247,7 @@ non-pending invite, an expired one, or one whose project is soft-deleted.
 An owner keeps at most one active link per role, `viewer` and `editor`. The link is a bearer token: anyone
 signed in who opens `/join/{token}` joins with that role. Opening a link looks it up by its SHA-256 hash;
 the raw token is also kept while the link is active, so the owner and editors can copy the URL again
-(editors copy only; turning on, off and rotating stay with the owner). The takeback clears it.
+(editors turn links on and copy them; turning off and rotating stay with the owner). The takeback clears it.
 
 - **Turn on:** `create_share_link` with no active link for the role. The raw token and URL come back, and the list returns the URL afterwards.
 - **Rotate:** the same call while a link is active. It takes back the old link (below), revokes its row, and
