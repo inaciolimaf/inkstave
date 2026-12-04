@@ -14,6 +14,7 @@ _EXPECTED: dict[MembershipRole | None, set[Capability]] = {
     MembershipRole.owner: set(Capability),
     MembershipRole.editor: {
         C.PROJECT_READ,
+        C.MEMBER_INVITE,
         C.DOC_READ,
         C.DOC_WRITE,
         C.FILE_READ,

@@ -113,9 +113,9 @@ All routes require a bearer token. Errors use the standard envelope `{"error": {
 | `PATCH /api/v1/projects/{project_id}/members/{user_id}` | Set `editor` or `viewer`. Owner only | 403 `not_project_owner`; 400 `invalid_role`, `cannot_change_owner_role`; 404 `project_not_found`, `member_not_found` |
 | `DELETE /api/v1/projects/{project_id}/members/{user_id}` | Remove a member (owner) or leave (own id) | 403 `not_project_owner`; 400 `owner_cannot_leave`; 404 `project_not_found`, `member_not_found` |
 | `POST /api/v1/projects/{project_id}/members/transfer` | Make `to_user_id` the owner. Owner only | 403 `not_project_owner`; 400 `not_a_member`; 404 `project_not_found` |
-| `GET /api/v1/projects/{project_id}/invites` | Pending invites, newest first. Owner only | 403 `not_project_owner`; 404 `project_not_found` |
-| `POST /api/v1/projects/{project_id}/invites` | Create or refresh an invite, 201 with the raw `token`. Owner only | 403 `not_project_owner`; 409 `already_member`; 404 `project_not_found`; 422 `validation_error` |
-| `DELETE /api/v1/projects/{project_id}/invites/{invite_id}` | Revoke. Owner only | 403 `not_project_owner`; 404 `project_not_found`, `invite_not_found` |
+| `GET /api/v1/projects/{project_id}/invites` | Pending invites, newest first, each with `invited_by`. Owner or editor | 403 `cannot_invite` (viewer); 404 `project_not_found` |
+| `POST /api/v1/projects/{project_id}/invites` | Create or refresh an invite as `editor` or `viewer`, 201 with the raw `token`. Owner or editor | 403 `cannot_invite` (viewer); 409 `already_member`; 404 `project_not_found`; 422 `validation_error` |
+| `DELETE /api/v1/projects/{project_id}/invites/{invite_id}` | Revoke. The owner revokes any invite, an editor only the ones they sent | 403 `cannot_invite` (viewer), `not_project_owner` (editor, someone else's invite); 404 `project_not_found`, `invite_not_found` |
 | `GET /api/v1/invites/{token}` | Preview for the accept screen | 404 `invite_not_found`; 410 `invite_gone` |
 | `POST /api/v1/invites/{token}/accept` | Join the project | 403 `invite_email_mismatch`; 404 `invite_not_found`; 410 `invite_gone` |
 | `POST /api/v1/invites/{token}/decline` | Decline | 404 `invite_not_found`; 410 `invite_gone` |
@@ -140,6 +140,7 @@ an empty set.
 | `project_write` (rename, settings) | yes | no | no |
 | `project_delete` | yes | no | no |
 | `project_share` | yes | no | no |
+| `member_invite` (invite by e-mail, list pending invites, revoke own) | yes | yes | no |
 | `doc_read` | yes | yes | yes |
 | `doc_write` | yes | yes | no |
 | `file_read` | yes | yes | yes |
@@ -150,8 +151,9 @@ an empty set.
 | `project_download` | yes | yes | yes |
 | `discussion_write` (post and delete own chat messages, spec 117; start and reply to comment threads, edit and delete own comments, resolve, spec 118) | yes | yes | yes |
 
-`project_share` is defined but no route checks it. Sharing routes use `require_member` and
-`require_owner` from the service, which compare the role directly.
+`project_share` is defined but no route checks it. Sharing routes use `require_member`,
+`require_owner` and `require_inviter` from the service; `require_inviter` checks `member_invite`
+against the matrix.
 
 ### The dependency model
 
@@ -220,7 +222,7 @@ and log. The flag changes nothing else in the matrix.
 
 ### Invites
 
-`create_invite` requires the owner, lower-cases the address, and raises `already_member` if that
+`create_invite` requires `member_invite` (owner or editor), lower-cases the address, and raises `already_member` if that
 address belongs to an active member. It generates a token, stores only the hash, and reuses the pending
 row for the same address if there is one: the role, token, expiry and inviter are replaced, so the
 earlier link stops working. The route then calls `notify_invite`, described in the notifications doc,

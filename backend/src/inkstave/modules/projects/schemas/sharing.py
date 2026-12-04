@@ -41,7 +41,7 @@ class InviteCreate(StrictModel):
 
 
 class InviteRead(BaseModel):
-    """A pending invite as listed to the owner (no raw token)."""
+    """A pending invite as listed to the owner and editors (no raw token)."""
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -50,6 +50,7 @@ class InviteRead(BaseModel):
     email: str
     role: InviteRole
     status: str
+    invited_by: UUID
     expires_at: datetime
     created_at: datetime
 

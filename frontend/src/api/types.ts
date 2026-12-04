@@ -2711,6 +2711,11 @@ export interface components {
              */
             id: string;
             /**
+             * Invited By
+             * Format: uuid
+             */
+            invited_by: string;
+            /**
              * Project Id
              * Format: uuid
              */
@@ -2741,7 +2746,7 @@ export interface components {
         };
         /**
          * InviteRead
-         * @description A pending invite as listed to the owner (no raw token).
+         * @description A pending invite as listed to the owner and editors (no raw token).
          */
         InviteRead: {
             /**
@@ -2761,6 +2766,11 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Invited By
+             * Format: uuid
+             */
+            invited_by: string;
             /**
              * Project Id
              * Format: uuid

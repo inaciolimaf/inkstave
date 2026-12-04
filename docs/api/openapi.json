@@ -1842,6 +1842,11 @@
             "title": "Id",
             "type": "string"
           },
+          "invited_by": {
+            "format": "uuid",
+            "title": "Invited By",
+            "type": "string"
+          },
           "project_id": {
             "format": "uuid",
             "title": "Project Id",
@@ -1865,6 +1870,7 @@
           "email",
           "role",
           "status",
+          "invited_by",
           "expires_at",
           "created_at",
           "token"
@@ -1907,7 +1913,7 @@
         "type": "object"
       },
       "InviteRead": {
-        "description": "A pending invite as listed to the owner (no raw token).",
+        "description": "A pending invite as listed to the owner and editors (no raw token).",
         "properties": {
           "created_at": {
             "format": "date-time",
@@ -1926,6 +1932,11 @@
           "id": {
             "format": "uuid",
             "title": "Id",
+            "type": "string"
+          },
+          "invited_by": {
+            "format": "uuid",
+            "title": "Invited By",
             "type": "string"
           },
           "project_id": {
@@ -1947,6 +1958,7 @@
           "email",
           "role",
           "status",
+          "invited_by",
           "expires_at",
           "created_at"
         ],

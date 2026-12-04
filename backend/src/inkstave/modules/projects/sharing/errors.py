@@ -16,6 +16,13 @@ class NotProjectOwnerError(ForbiddenError):
         super().__init__("Only the project owner can perform this action.")
 
 
+class CannotInviteError(ForbiddenError):
+    error_type = "cannot_invite"
+
+    def __init__(self) -> None:
+        super().__init__("Only the owner and editors can invite people to this project.")
+
+
 class MemberNotFoundError(NotFoundError):
     error_type = "member_not_found"
 

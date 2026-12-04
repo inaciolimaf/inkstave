@@ -13,10 +13,11 @@ from uuid import UUID
 
 from sqlalchemy import select
 
+from inkstave.modules.projects.access.capabilities import Capability, capabilities_for
 from inkstave.modules.projects.catalog.service import ProjectNotFoundError
 from inkstave.modules.projects.models.membership import MembershipRole, MembershipStatus, ProjectMembership
 from inkstave.modules.projects.models.project import Project
-from inkstave.modules.projects.sharing.errors import NotProjectOwnerError
+from inkstave.modules.projects.sharing.errors import CannotInviteError, NotProjectOwnerError
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
@@ -76,4 +77,12 @@ async def require_owner(session: AsyncSession, project_id: UUID, user_id: UUID) 
     membership = await require_member(session, project_id, user_id)
     if membership.role != MembershipRole.owner:
         raise NotProjectOwnerError()
+    return membership
+
+
+async def require_inviter(session: AsyncSession, project_id: UUID, user_id: UUID) -> ProjectMembership:
+    """A member whose role may invite (owner or editor): 404 for non-members, 403 for viewers."""
+    membership = await require_member(session, project_id, user_id)
+    if Capability.MEMBER_INVITE not in capabilities_for(MembershipRole(membership.role)):
+        raise CannotInviteError()
     return membership

@@ -22,6 +22,7 @@ class Capability(enum.StrEnum):
     PROJECT_WRITE = "project_write"  # rename / settings
     PROJECT_DELETE = "project_delete"
     PROJECT_SHARE = "project_share"  # manage members / invites / transfer
+    MEMBER_INVITE = "member_invite"  # invite people by e-mail, see pending invites, revoke own
     DOC_READ = "doc_read"
     DOC_WRITE = "doc_write"  # create/edit/move/delete docs + tree
     FILE_READ = "file_read"
@@ -33,10 +34,11 @@ class Capability(enum.StrEnum):
     DISCUSSION_WRITE = "discussion_write"  # post and delete own chat messages (spec 117)
 
 
-# Editor: everything except project-level admin (write/delete/share).
+# Editor: everything except project-level admin (write/delete/share); may invite people.
 _EDITOR: frozenset[Capability] = frozenset(
     {
         Capability.PROJECT_READ,
+        Capability.MEMBER_INVITE,
         Capability.DOC_READ,
         Capability.DOC_WRITE,
         Capability.FILE_READ,

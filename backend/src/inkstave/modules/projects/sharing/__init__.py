@@ -20,12 +20,14 @@ from inkstave.modules.auth import generate_token, hash_token
 from inkstave.modules.projects.sharing.common import (
     MemberInfo,
     membership_of,
+    require_inviter,
     require_member,
     require_owner,
 )
 from inkstave.modules.projects.sharing.errors import (
     AlreadyMemberError,
     CannotChangeOwnerRoleError,
+    CannotInviteError,
     InvalidRoleError,
     InviteEmailMismatchError,
     InviteGoneError,
@@ -60,6 +62,7 @@ from inkstave.modules.projects.sharing.members import (
 __all__ = [
     "AlreadyMemberError",
     "CannotChangeOwnerRoleError",
+    "CannotInviteError",
     "InvalidRoleError",
     "InviteEmailMismatchError",
     "InviteGoneError",
@@ -86,6 +89,7 @@ __all__ = [
     "list_share_links",
     "membership_of",
     "remove_member",
+    "require_inviter",
     "require_member",
     "require_owner",
     "revoke_invite",

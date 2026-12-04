@@ -21,13 +21,14 @@ from inkstave.modules.projects.sharing.common import (
     _now,
     detach_from_link,
     membership_of,
-    require_owner,
+    require_inviter,
 )
 from inkstave.modules.projects.sharing.errors import (
     AlreadyMemberError,
     InviteEmailMismatchError,
     InviteGoneError,
     InviteNotFoundError,
+    NotProjectOwnerError,
 )
 
 if TYPE_CHECKING:
@@ -65,7 +66,7 @@ async def create_invite(
     *,
     ttl_days: int,
 ) -> tuple[ProjectInvite, str]:
-    await require_owner(session, project_id, actor_id)
+    await require_inviter(session, project_id, actor_id)
     normalized = email.strip().lower()
     await _reject_if_member(session, project_id, normalized)
 
@@ -92,7 +93,7 @@ async def create_invite(
 
 
 async def list_invites(session: AsyncSession, project_id: UUID, actor_id: UUID) -> list[ProjectInvite]:
-    await require_owner(session, project_id, actor_id)
+    await require_inviter(session, project_id, actor_id)
     rows = (
         await session.execute(
             select(ProjectInvite)
@@ -107,7 +108,8 @@ async def list_invites(session: AsyncSession, project_id: UUID, actor_id: UUID) 
 
 
 async def revoke_invite(session: AsyncSession, project_id: UUID, actor_id: UUID, invite_id: UUID) -> None:
-    await require_owner(session, project_id, actor_id)
+    """The owner revokes any invite; an editor only the ones they sent."""
+    membership = await require_inviter(session, project_id, actor_id)
     invite = (
         await session.execute(
             select(ProjectInvite).where(
@@ -118,6 +120,8 @@ async def revoke_invite(session: AsyncSession, project_id: UUID, actor_id: UUID,
     ).scalar_one_or_none()
     if invite is None:
         raise InviteNotFoundError()
+    if membership.role != MembershipRole.owner and invite.invited_by != actor_id:
+        raise NotProjectOwnerError()
     if invite.status == InviteStatus.pending:
         invite.status = InviteStatus.revoked
         invite.responded_at = _now()
