@@ -67,7 +67,7 @@ async def test_owner_turns_on_edit_link_and_stranger_joins(
 
     listed = (await async_client.get(f"{PROJECTS}/{pid}/share-links", headers=owner_h)).json()
     assert [row["id"] for row in listed] == [link["id"]]
-    assert "token" not in listed[0] and "url" not in listed[0]  # the token is shown only once
+    assert "token" not in listed[0] and listed[0]["url"] == link["url"]  # the URL stays copyable
 
     _, bob_h = await _auth(db_session, email="bob@example.com")
     preview = await async_client.get(f"{SHARE_LINKS}/{link['token']}", headers=bob_h)
@@ -150,23 +150,42 @@ async def test_link_cannot_grant_owner(
     assert r.status_code == 422
 
 
-async def test_non_owner_gets_403_and_stranger_gets_404(
+async def test_editor_copies_links_but_cannot_manage_them(
     async_client: AsyncClient, db_session: AsyncSession, enqueuer: FakeInviteEnqueuer
 ) -> None:
     _, owner_h = await _auth(db_session)
     pid = await _project(async_client, owner_h)
     link = await _create_link(async_client, owner_h, pid, "viewer")
     _, bob_h = await _add_member(async_client, db_session, owner_h, pid, "bob@example.com")
+    url = f"{PROJECTS}/{pid}/share-links"
+
+    listed = (await async_client.get(url, headers=bob_h)).json()
+    assert [(item["role"], item["url"]) for item in listed] == [("viewer", link["url"])]
+    r = await async_client.post(url, json={"role": "editor"}, headers=bob_h)
+    assert r.status_code == 403 and r.json()["error"]["type"] == "not_project_owner"
+    r = await async_client.delete(f"{url}/{link['id']}", headers=bob_h)
+    assert r.status_code == 403 and r.json()["error"]["type"] == "not_project_owner"
+
+
+async def test_viewer_gets_403_and_stranger_gets_404(
+    async_client: AsyncClient, db_session: AsyncSession, enqueuer: FakeInviteEnqueuer
+) -> None:
+    _, owner_h = await _auth(db_session)
+    pid = await _project(async_client, owner_h)
+    link = await _create_link(async_client, owner_h, pid, "viewer")
+    _, vic_h = await _add_member(async_client, db_session, owner_h, pid, "vic@example.com", role="viewer")
     _, eve_h = await _auth(db_session, email="eve@example.com")
     url = f"{PROJECTS}/{pid}/share-links"
 
-    for headers, status, error in ((bob_h, 403, "not_project_owner"), (eve_h, 404, "project_not_found")):
-        assert (await async_client.get(url, headers=headers)).status_code == status
+    r = await async_client.get(url, headers=vic_h)
+    assert r.status_code == 403 and r.json()["error"]["type"] == "cannot_invite"
+    for headers, status, error in ((vic_h, 403, "not_project_owner"), (eve_h, 404, "project_not_found")):
         r = await async_client.post(url, json={"role": "editor"}, headers=headers)
         assert r.status_code == status
         assert r.json()["error"]["type"] == error
         r = await async_client.delete(f"{url}/{link['id']}", headers=headers)
         assert r.status_code == status
+    assert (await async_client.get(url, headers=eve_h)).status_code == 404
 
 
 async def test_revoked_and_unknown_token_both_404(
@@ -189,19 +208,25 @@ async def test_revoked_and_unknown_token_both_404(
     assert _error(revoked_join) == _error(unknown_join)
 
 
-async def test_share_link_stores_hash_only(
+async def test_share_link_keeps_token_only_while_active(
     async_client: AsyncClient, db_session: AsyncSession, enqueuer: FakeInviteEnqueuer
 ) -> None:
     _, owner_h = await _auth(db_session)
     pid = await _project(async_client, owner_h)
-    link = await _create_link(async_client, owner_h, pid, "editor")
+    old = await _create_link(async_client, owner_h, pid, "editor")
+    new = await _create_link(async_client, owner_h, pid, "editor")  # rotates
 
-    row = (
-        await db_session.execute(select(ProjectShareLink).where(ProjectShareLink.id == UUID(link["id"])))
-    ).scalar_one()
-    assert row.token_hash == hash_token(link["token"])
-    assert link["token"] not in row.token_hash
-    assert link["token"] not in {str(v) for v in vars(row).values()}
+    rows = {
+        str(row.id): row
+        for row in (
+            await db_session.execute(select(ProjectShareLink).where(ProjectShareLink.project_id == UUID(pid)))
+        ).scalars()
+    }
+    assert rows[new["id"]].token_hash == hash_token(new["token"])
+    assert rows[new["id"]].token == new["token"]
+    assert rows[old["id"]].token is None  # a rotated link forgets its token
+    listed = (await async_client.get(f"{PROJECTS}/{pid}/share-links", headers=owner_h)).json()
+    assert [item["url"] for item in listed] == [new["url"]]
 
 
 async def test_deleted_project_answers_404_on_preview_and_join(

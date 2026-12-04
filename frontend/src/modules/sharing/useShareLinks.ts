@@ -10,8 +10,7 @@ import type { LinkRole, ShareLink } from "./types";
 export function useShareLinks(projectId: string, enabled: boolean) {
   const { t } = useTranslation("sharing");
   const qc = useQueryClient();
-  // A raw URL exists only in the session that created the link: after a reload the row says
-  // "Link on" and offers Rotate, which makes a new one.
+  // The server lists each active link's URL; this holds the one just created until the list refetches.
   const [urls, setUrls] = useState<Partial<Record<LinkRole, string>>>({});
 
   const linksQuery = useQuery({

@@ -33,7 +33,7 @@ function toMember(w: MemberWire): Member {
 }
 
 function toShareLink(w: Schemas["ShareLinkRead"]): ShareLink {
-  return { id: w.id, role: w.role as LinkRole, createdAt: w.created_at };
+  return { id: w.id, role: w.role as LinkRole, createdAt: w.created_at, url: w.url ?? null };
 }
 
 function toInvite(w: InviteWire): Invite {

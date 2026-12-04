@@ -1,4 +1,4 @@
-"""Owner operations on share links (spec 116): list, create or rotate, turn off.
+"""Share links, project side (spec 116): owner and editors list them; the owner creates, rotates, turns off.
 
 A link grants one role to whoever opens it. Turning a link off, or rotating it, takes back exactly
 what that link granted: see :func:`_take_back`. These functions are transaction-bounded and raise
@@ -15,7 +15,7 @@ from sqlalchemy import select
 from inkstave.modules.auth import generate_token, hash_token
 from inkstave.modules.projects.models.membership import MembershipRole, MembershipStatus, ProjectMembership
 from inkstave.modules.projects.models.share_link import ProjectShareLink
-from inkstave.modules.projects.sharing.common import _now, detach_from_link, require_owner
+from inkstave.modules.projects.sharing.common import _now, detach_from_link, require_inviter, require_owner
 from inkstave.modules.projects.sharing.errors import ShareLinkNotFoundError
 
 if TYPE_CHECKING:
@@ -44,6 +44,7 @@ async def _take_back(session: AsyncSession, link: ProjectShareLink) -> None:
     longer carry the link and are not touched. The owner row is never changed.
     """
     link.revoked_at = _now()
+    link.token = None  # a dead link's token is not kept
     await session.flush()
     members = (
         await session.execute(select(ProjectMembership).where(ProjectMembership.via_link_id == link.id))
@@ -59,8 +60,8 @@ async def _take_back(session: AsyncSession, link: ProjectShareLink) -> None:
 
 
 async def list_share_links(session: AsyncSession, project_id: UUID, actor_id: UUID) -> list[ProjectShareLink]:
-    """Active links of the project. Tokens are never stored, so none is returned."""
-    await require_owner(session, project_id, actor_id)
+    """Active links of the project, with their token when kept. Owner or editor."""
+    await require_inviter(session, project_id, actor_id)
     rows = await session.execute(
         select(ProjectShareLink)
         .where(ProjectShareLink.project_id == project_id, ProjectShareLink.revoked_at.is_(None))
@@ -83,6 +84,7 @@ async def create_share_link(
         project_id=project_id,
         role=role,
         token_hash=hash_token(raw_token),
+        token=raw_token,
         created_by=actor_id,
     )
     session.add(link)

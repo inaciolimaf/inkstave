@@ -1,8 +1,9 @@
 """Share-link routes (spec 116).
 
-The owner manages a project's links under `/projects/{project_id}/share-links`. Anyone signed in
-previews and joins a link under `/share-links/{token}`, rate limited per user. Owner checks happen
-in the sharing service (`require_owner`), which is why these routes are on the guard audit list.
+The owner manages a project's links under `/projects/{project_id}/share-links`; editors list them.
+Anyone signed in previews and joins a link under `/share-links/{token}`, rate limited per user. Role
+checks happen in the sharing service (`require_owner`, `require_inviter`), which is why these routes
+are on the guard audit list.
 """
 
 from __future__ import annotations
@@ -46,9 +47,18 @@ async def list_share_links(
     project_id: UUID,
     user: User = Depends(get_current_user),
     session: AsyncSession = UNIT_OF_WORK,
+    settings: Settings = Depends(get_settings_dep),
 ) -> list[ShareLinkRead]:
     links = await sharing_service.list_share_links(session, project_id, user.id)
-    return [ShareLinkRead.model_validate(link) for link in links]
+    return [
+        ShareLinkRead(
+            id=link.id,
+            role=link.role,
+            created_at=link.created_at,
+            url=_share_url(settings, link.token) if link.token else None,
+        )
+        for link in links
+    ]
 
 
 @router.post(
@@ -66,7 +76,7 @@ async def create_share_link(
 ) -> ShareLinkCreated:
     link, raw_token = await sharing_service.create_share_link(session, project_id, user.id, data.role)
     return ShareLinkCreated(
-        **ShareLinkRead.model_validate(link).model_dump(),
+        **ShareLinkRead.model_validate(link).model_dump(exclude={"url"}),
         token=raw_token,
         url=_share_url(settings, raw_token),
     )

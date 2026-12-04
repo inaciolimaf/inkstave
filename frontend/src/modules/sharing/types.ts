@@ -16,14 +16,16 @@ export interface Member {
 /** A share link's role: a link never grants `owner` (spec 116). */
 export type LinkRole = "viewer" | "editor";
 
-/** An active share link as the owner lists it. The token is not part of it. */
+/** An active share link as the owner and editors list it. */
 export interface ShareLink {
   id: string;
   role: LinkRole;
   createdAt: string;
+  /** The join URL; null for a link made before URLs were kept (rotating gives it one). */
+  url: string | null;
 }
 
-/** A freshly created link: its URL is shown once, so the caller keeps it. */
+/** A freshly created link, with its token. */
 export interface ShareLinkCreated extends ShareLink {
   token: string;
   url: string;

@@ -3320,7 +3320,7 @@ export interface components {
         };
         /**
          * ShareLinkCreated
-         * @description The create response: the raw token and the URL built from it, shown once.
+         * @description The create response: the raw token and the URL built from it.
          */
         ShareLinkCreated: {
             /**
@@ -3350,7 +3350,7 @@ export interface components {
         };
         /**
          * ShareLinkRead
-         * @description An active share link as listed to the owner (never the token).
+         * @description An active share link as listed to the owner and editors.
          */
         ShareLinkRead: {
             /**
@@ -3364,6 +3364,8 @@ export interface components {
              */
             id: string;
             role: components["schemas"]["ShareLinkRole"];
+            /** Url */
+            url?: string | null;
         };
         /**
          * ShareLinkRole

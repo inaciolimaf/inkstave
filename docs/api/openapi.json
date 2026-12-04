@@ -3285,7 +3285,7 @@
         "type": "object"
       },
       "ShareLinkCreated": {
-        "description": "The create response: the raw token and the URL built from it, shown once.",
+        "description": "The create response: the raw token and the URL built from it.",
         "properties": {
           "created_at": {
             "format": "date-time",
@@ -3313,8 +3313,8 @@
           "id",
           "role",
           "created_at",
-          "token",
-          "url"
+          "url",
+          "token"
         ],
         "title": "ShareLinkCreated",
         "type": "object"
@@ -3338,7 +3338,7 @@
         "type": "object"
       },
       "ShareLinkRead": {
-        "description": "An active share link as listed to the owner (never the token).",
+        "description": "An active share link as listed to the owner and editors.",
         "properties": {
           "created_at": {
             "format": "date-time",
@@ -3352,6 +3352,17 @@
           },
           "role": {
             "$ref": "#/components/schemas/ShareLinkRole"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
           }
         },
         "required": [

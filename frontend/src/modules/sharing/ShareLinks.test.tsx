@@ -49,7 +49,23 @@ const BOB: Member = {
   status: "active",
   viaLink: true,
 };
-const EDIT_LINK: ShareLink = { id: "link-1", role: "editor", createdAt: "2026-11-01T00:00:00Z" };
+const EDIT_URL = "http://localhost:5173/join/tok-edit";
+const EDIT_LINK: ShareLink = {
+  id: "link-1",
+  role: "editor",
+  createdAt: "2026-11-01T00:00:00Z",
+  url: EDIT_URL,
+};
+// A link made before URLs were kept: the server lists it without one.
+const OLD_LINK: ShareLink = { ...EDIT_LINK, url: null };
+const VIC: Member = {
+  ...BOB,
+  userId: "vic-1",
+  name: "Vic",
+  email: "vic@x.com",
+  role: "viewer",
+  viaLink: false,
+};
 
 const writeText = vi.fn();
 
@@ -85,8 +101,16 @@ describe("Share with a link (owner)", () => {
     expect(toast.success).toHaveBeenCalledWith("Link copied.");
   });
 
-  it("after a reload the row says Link on, explains the one-time view, and has no Copy", async () => {
+  it("after a reload the listed URL can still be copied", async () => {
     api.listShareLinks.mockResolvedValue([EDIT_LINK]);
+    open();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Copy" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(EDIT_URL));
+  });
+
+  it("a link listed without a URL says Link on, explains the one-time view, and has no Copy", async () => {
+    api.listShareLinks.mockResolvedValue([OLD_LINK]);
     open();
 
     expect(await screen.findByText("Link on")).toBeInTheDocument();
@@ -127,9 +151,40 @@ describe("Share with a link (owner)", () => {
   });
 });
 
-describe("Share with a link (non-owner)", () => {
+describe("Share with a link (editor)", () => {
   beforeEach(() => {
     authUser.value = { id: "bob-1", display_name: "Bob" };
+  });
+
+  it("copies the active link but cannot turn links on, off or rotate them", async () => {
+    api.listShareLinks.mockResolvedValue([EDIT_LINK]);
+    open();
+
+    await userEvent.click(await screen.findByRole("button", { name: "Copy" }));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(EDIT_URL));
+    expect(screen.getByRole("switch", { name: "Anyone with the link can edit" })).toBeDisabled();
+    expect(screen.getByRole("switch", { name: "Anyone with the link can view" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Rotate the editor link" })).toBeNull();
+    expect(
+      screen.getByText("Copy a link to share it. Only the owner can turn links on or off."),
+    ).toBeInTheDocument();
+  });
+
+  it("asks the owner to rotate a link listed without a URL", async () => {
+    api.listShareLinks.mockResolvedValue([OLD_LINK]);
+    open();
+
+    expect(
+      await screen.findByText("This link was made before links could be copied. Ask the owner to rotate it."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy" })).toBeNull();
+  });
+});
+
+describe("Share with a link (viewer)", () => {
+  beforeEach(() => {
+    authUser.value = { id: "vic-1", display_name: "Vic" };
+    api.listMembers.mockResolvedValue([OWNER, BOB, VIC]);
   });
 
   it("does not show the section or fetch links", async () => {

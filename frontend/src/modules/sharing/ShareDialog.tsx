@@ -76,7 +76,14 @@ export function ShareDialog({
           onRemove={(userId) => remove.mutate(userId)}
         />
 
-        {isOwner && <ShareLinksSection projectId={projectId} enabled={open} onConfirm={setConfirm} />}
+        {canInvite && (
+          <ShareLinksSection
+            projectId={projectId}
+            enabled={open}
+            canManage={isOwner}
+            onConfirm={setConfirm}
+          />
+        )}
 
         {canInvite && (
           <PendingInvites

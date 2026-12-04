@@ -84,17 +84,19 @@ class ShareLinkCreate(StrictModel):
 
 
 class ShareLinkRead(BaseModel):
-    """An active share link as listed to the owner (never the token)."""
+    """An active share link as listed to the owner and editors."""
 
     model_config = ConfigDict(from_attributes=True)
 
     id: UUID
     role: ShareLinkRole
     created_at: datetime
+    # The join URL, or null for a link created before tokens were kept (rotate it to get one).
+    url: str | None = None
 
 
 class ShareLinkCreated(ShareLinkRead):
-    """The create response: the raw token and the URL built from it, shown once."""
+    """The create response: the raw token and the URL built from it."""
 
     token: str
     url: str

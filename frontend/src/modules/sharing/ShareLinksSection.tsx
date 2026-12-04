@@ -1,4 +1,4 @@
-/** "Share with a link" section of the Share dialog: a view link and an edit link (spec 116). */
+/** "Share with a link" section of the Share dialog: the owner manages the links, editors copy them (spec 116). */
 import { useTranslation } from "react-i18next";
 
 import { QueryView } from "@/components/states";
@@ -20,12 +20,14 @@ interface LinkRowProps {
   link: ShareLink | undefined;
   url: string | undefined;
   busy: boolean;
+  /** Owner: turn on, off and rotate. Editor: copy only. */
+  canManage: boolean;
   onToggle: (role: LinkRole, on: boolean, link: ShareLink | undefined) => void;
   onCopy: (url: string) => void;
   onRotate: (role: LinkRole) => void;
 }
 
-function LinkRow({ role, link, url, busy, onToggle, onCopy, onRotate }: LinkRowProps) {
+function LinkRow({ role, link, url, busy, canManage, onToggle, onCopy, onRotate }: LinkRowProps) {
   const { t } = useTranslation("sharing");
   const on = link !== undefined;
   const id = `share-link-${role}`;
@@ -34,7 +36,7 @@ function LinkRow({ role, link, url, busy, onToggle, onCopy, onRotate }: LinkRowP
       <Switch
         id={id}
         checked={on}
-        disabled={busy}
+        disabled={busy || !canManage}
         onCheckedChange={(checked) => onToggle(role, checked, link)}
       />
       <Label htmlFor={id} className="mr-auto min-w-0 font-normal">
@@ -46,7 +48,7 @@ function LinkRow({ role, link, url, busy, onToggle, onCopy, onRotate }: LinkRowP
           {t("links.copy")}
         </Button>
       )}
-      {on && (
+      {on && canManage && (
         <Button
           size="sm"
           variant="ghost"
@@ -56,16 +58,22 @@ function LinkRow({ role, link, url, busy, onToggle, onCopy, onRotate }: LinkRowP
           {t("links.rotate")}
         </Button>
       )}
-      {on && !url && <p className="w-full text-small text-muted-foreground">{t("links.shownOnce")}</p>}
+      {on && !url && (
+        <p className="w-full text-small text-muted-foreground">
+          {t(canManage ? "links.shownOnce" : "links.askOwner")}
+        </p>
+      )}
     </li>
   );
 }
 
 function ShareLinkRows({
   state,
+  canManage,
   onConfirm,
 }: {
   state: ShareLinkState;
+  canManage: boolean;
   onConfirm: (confirm: Confirm) => void;
 }) {
   const { t } = useTranslation("sharing");
@@ -91,8 +99,9 @@ function ShareLinkRows({
           key={role}
           role={role}
           link={links.find((l) => l.role === role)}
-          url={urls[role]}
+          url={urls[role] ?? links.find((l) => l.role === role)?.url ?? undefined}
           busy={create.isPending || revoke.isPending}
+          canManage={canManage}
           onToggle={toggle}
           onCopy={(url) => void copy(url)}
           onRotate={rotate}
@@ -105,10 +114,12 @@ function ShareLinkRows({
 export function ShareLinksSection({
   projectId,
   enabled,
+  canManage,
   onConfirm,
 }: {
   projectId: string;
   enabled: boolean;
+  canManage: boolean;
   onConfirm: (confirm: Confirm) => void;
 }) {
   const { t } = useTranslation("sharing");
@@ -117,7 +128,9 @@ export function ShareLinksSection({
     <section aria-label={t("links.title")} className="space-y-3">
       <div>
         <h3 className="text-body font-medium">{t("links.title")}</h3>
-        <p className="text-small text-muted-foreground">{t("links.description")}</p>
+        <p className="text-small text-muted-foreground">
+          {t(canManage ? "links.description" : "links.editorDescription")}
+        </p>
       </div>
       <QueryView
         query={{
@@ -129,7 +142,7 @@ export function ShareLinksSection({
         loading={<Skeleton className="h-9 w-full" />}
         errorMessage={t("links.loadError")}
       >
-        {() => <ShareLinkRows state={state} onConfirm={onConfirm} />}
+        {() => <ShareLinkRows state={state} canManage={canManage} onConfirm={onConfirm} />}
       </QueryView>
     </section>
   );

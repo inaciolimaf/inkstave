@@ -27,8 +27,11 @@ class ProjectShareLink(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         nullable=False,
     )
     role: Mapped[str] = mapped_column(String(16), nullable=False)
-    # SHA-256 hex of the opaque token (``hash_token``); the raw token is returned once, at creation.
+    # SHA-256 hex of the opaque token (``hash_token``): opening a link looks it up by this.
     token_hash: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    # The raw token while the link is active, so the owner and editors can copy it again. Cleared when
+    # the link is turned off or rotated; null on links created before it was kept.
+    token: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_by: Mapped[uuid.UUID | None] = mapped_column(
         PG_UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="SET NULL"),

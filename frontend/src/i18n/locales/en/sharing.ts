@@ -91,6 +91,8 @@ const dict = {
     rotate: "Rotate",
     rotateLabel: "Rotate the {{role}} link",
     shownOnce: "For safety the link is shown only once. Rotate to get a new one.",
+    editorDescription: "Copy a link to share it. Only the owner can turn links on or off.",
+    askOwner: "This link was made before links could be copied. Ask the owner to rotate it.",
     rotateConfirm: {
       title: "Rotate the {{role}} link?",
       description: "People who joined through the old link lose access. The old link stops working.",
