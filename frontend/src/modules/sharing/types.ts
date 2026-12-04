@@ -47,6 +47,8 @@ export interface Invite {
   email: string;
   role: InviteRole;
   status: string;
+  /** The member who sent it: an editor may revoke only their own. */
+  invitedBy: string;
   expiresAt: string;
   createdAt: string;
 }

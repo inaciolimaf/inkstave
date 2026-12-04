@@ -42,6 +42,7 @@ function toInvite(w: InviteWire): Invite {
     email: w.email,
     role: w.role as InviteRole,
     status: w.status,
+    invitedBy: w.invited_by,
     expiresAt: w.expires_at,
     createdAt: w.created_at,
   };

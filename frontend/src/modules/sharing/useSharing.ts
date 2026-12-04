@@ -41,12 +41,15 @@ export function useSharing(projectId: string, open: boolean) {
     enabled: open,
   });
   const members = membersQuery.data ?? [];
-  const isOwner = members.some((m) => m.userId === user?.id && m.role === "owner");
+  const myRole = members.find((m) => m.userId === user?.id)?.role;
+  const isOwner = myRole === "owner";
+  // Owners and editors invite people; viewers do not (capability `member_invite`).
+  const canInvite = isOwner || myRole === "editor";
 
   const invitesQuery = useQuery({
     queryKey: ["invites", projectId],
     queryFn: () => listInvites(projectId),
-    enabled: open && isOwner,
+    enabled: open && canInvite,
   });
 
   const invalidate = () => {
@@ -107,6 +110,7 @@ export function useSharing(projectId: string, open: boolean) {
     membersQuery,
     members,
     isOwner,
+    canInvite,
     invitesQuery,
     invite,
     roleMutation,

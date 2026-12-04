@@ -26,7 +26,7 @@ share link (spec 116); the invitee or the link's opener becomes a member with th
 | `backend/src/inkstave/modules/projects/models/membership.py` | `ProjectMembership`, `MembershipRole`, `MembershipStatus` |
 | `backend/src/inkstave/modules/projects/models/invite.py` | `ProjectInvite`, `InviteRole`, `InviteStatus` |
 | `backend/src/inkstave/modules/projects/models/share_link.py` | `ProjectShareLink`, `ShareLinkRole` |
-| `frontend/src/modules/sharing` | Share dialog, accept page, `usePermissions`, `isReadOnly` |
+| `frontend/src/modules/sharing` | Share dialog (invite form and pending invites for the owner and editors; an editor's revoke button shows only on invites they sent), accept page, `usePermissions`, `isReadOnly` |
 | `frontend/src/modules/sharing/ShareLinksSection.tsx` | "Share with a link" section of the dialog; state in `useShareLinks.ts` |
 | `frontend/src/modules/sharing/JoinLinkPage.tsx` | Preview and Join for `/join/:token`; `alreadyHasAccess` in `access.ts` |
 | `frontend/src/routes/invite.tsx` | Route `/invite/:token`, behind `RequireAuth` |

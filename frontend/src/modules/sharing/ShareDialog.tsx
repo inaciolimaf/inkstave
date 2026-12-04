@@ -33,6 +33,7 @@ export function ShareDialog({
     membersQuery,
     members,
     isOwner,
+    canInvite,
     invitesQuery,
     invite,
     roleMutation,
@@ -49,7 +50,7 @@ export function ShareDialog({
           <DialogDescription>{t("dialog.description")}</DialogDescription>
         </DialogHeader>
 
-        {isOwner && (
+        {canInvite && (
           <InviteForm
             email={email}
             setEmail={setEmail}
@@ -77,9 +78,10 @@ export function ShareDialog({
 
         {isOwner && <ShareLinksSection projectId={projectId} enabled={open} onConfirm={setConfirm} />}
 
-        {isOwner && (
+        {canInvite && (
           <PendingInvites
             invites={invitesQuery.data ?? []}
+            canRevoke={(inv) => isOwner || inv.invitedBy === user?.id}
             onConfirm={setConfirm}
             onRevoke={(inviteId) => revoke.mutate(inviteId)}
           />

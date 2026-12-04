@@ -59,6 +59,7 @@ const INVITE: Invite = {
   email: "carol@x.com",
   role: "viewer",
   status: "pending",
+  invitedBy: "owner-1",
   expiresAt: "2026-07-01T00:00:00Z",
   createdAt: "2026-06-10T00:00:00Z",
 };
@@ -149,9 +150,38 @@ describe("ShareDialog (owner)", () => {
   });
 });
 
-describe("ShareDialog (non-owner)", () => {
+const VIC: Member = { ...BOB, userId: "vic-1", name: "Vic", email: "vic@x.com", role: "viewer" };
+const BOBS_INVITE: Invite = { ...INVITE, id: "inv-2", email: "dan@x.com", invitedBy: "bob-1" };
+
+describe("ShareDialog (editor)", () => {
   beforeEach(() => {
     authUser.value = { id: "bob-1", display_name: "Bob" };
+    api.listInvites.mockResolvedValue([INVITE, BOBS_INVITE]);
+  });
+
+  it("invites by email but cannot manage members", async () => {
+    api.createInvite.mockResolvedValue({ ...BOBS_INVITE, email: "eve@x.com", token: "t" });
+    const user = userEvent.setup();
+    open();
+    await user.type(await screen.findByLabelText("Invite by email"), "eve@x.com");
+    await user.click(screen.getByRole("button", { name: "Invite" }));
+    await waitFor(() => expect(api.createInvite).toHaveBeenCalledWith("p1", "eve@x.com", "editor"));
+    expect(screen.queryByRole("button", { name: "Remove Owner" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Leave project" })).toBeInTheDocument();
+  });
+
+  it("revokes only the invites they sent", async () => {
+    open();
+    expect(await screen.findByRole("button", { name: "Revoke invite for dan@x.com" })).toBeInTheDocument();
+    expect(screen.getByText("carol@x.com")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Revoke invite for carol@x.com" })).toBeNull();
+  });
+});
+
+describe("ShareDialog (viewer)", () => {
+  beforeEach(() => {
+    authUser.value = { id: "vic-1", display_name: "Vic" };
+    api.listMembers.mockResolvedValue([OWNER, BOB, VIC]);
   });
 
   it("is read-only with a Leave action and no invite form (AC11)", async () => {
