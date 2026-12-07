@@ -53,7 +53,7 @@ dev = [
     "asyncpg-stubs>=0.31.3",
     "import-linter>=2.15",
     "hypothesis>=6.170.17",
-    "mutmut==3.8.1",
+    "mutmut==3.10.0",
 ]
 
 [tool.uv]
