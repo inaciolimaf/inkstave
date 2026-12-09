@@ -332,7 +332,7 @@ acceptance does the same in `_grant_membership`.
 | The compile job re-checks access at pickup | no dedicated test |
 | `COMPILE_ALLOWED_FOR_VIEWERS=false` at route level | no dedicated test; only the matrix function is tested |
 | The request-scoped role cache does one lookup | no dedicated test |
-| Only a token hash is stored | `backend/tests/integration/test_share_links_api.py::test_share_link_stores_hash_only` |
+| An active link keeps its token (to be copied) and its hash; a rotated link forgets its token | `backend/tests/integration/test_share_links_api.py::test_share_link_keeps_token_only_while_active` |
 | Revoking a link removes only what the link granted | `backend/tests/integration/test_share_links_takeback.py::test_revoke_restores_previous_role`, `backend/tests/integration/test_share_links_takeback.py::test_revoke_removes_link_only_members` |
 | A link never lowers a role | `backend/tests/integration/test_share_links_takeback.py::test_view_link_does_not_downgrade_editor` |
 | A revoked or unknown token looks the same | `backend/tests/integration/test_share_links_api.py::test_revoked_and_unknown_token_both_404` |
