@@ -27,7 +27,7 @@ const dict = {
   email: {
     title: "Email",
     current: "Current:",
-    pending: "· pending: {{email}}",
+    pending: "(pending: {{email}})",
     sentPrefix: "We sent a confirmation link to ",
     sentSuffix: ". The change takes effect once you confirm it.",
     newEmail: "New email",
@@ -84,9 +84,10 @@ const dict = {
     revokeConfirm: "Revoke token",
     cancel: "Cancel",
     revoked: "Token revoked.",
+    loadError: "Couldn’t load your tokens. Reload the page to try again.",
   },
   error: {
-    generic: "Something went wrong.",
+    generic: "Couldn’t reach the server. Check your connection and try again.",
   },
   dictionary: {
     title: "Personal dictionary",

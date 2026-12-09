@@ -51,7 +51,7 @@ export function TableOptions({ draft, update }: { draft: TableDraft; update: Upd
           id="table-style"
           value={draft.style}
           onChange={(event) => update((d) => ({ ...d, style: event.target.value as TableStyle }))}
-          className="h-9 w-full rounded border bg-background px-2 text-small"
+          className="h-9 w-full rounded border bg-background px-2 text-field sm:text-small"
         >
           {STYLES.map((style) => (
             <option key={style} value={style}>

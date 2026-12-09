@@ -3,7 +3,9 @@ import { extendTailwindMerge } from "tailwind-merge";
 
 // Without this, `text-body` reads as a colour and is dropped next to `text-muted-foreground`.
 const twMerge = extendTailwindMerge({
-  extend: { classGroups: { "font-size": [{ text: ["small", "body", "heading", "title", "figure"] }] } },
+  extend: {
+    classGroups: { "font-size": [{ text: ["small", "body", "heading", "title", "figure", "field"] }] },
+  },
 });
 
 /** Merge class names, resolving Tailwind conflicts (shadcn convention). */

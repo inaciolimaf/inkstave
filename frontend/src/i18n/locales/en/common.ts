@@ -25,8 +25,8 @@ export default {
   },
   state: {
     loading: "Loading…",
-    error: "Something went wrong. Please try again.",
-    empty: "Nothing here yet.",
+    error: "This couldn’t be loaded. Try again.",
+    offline: "Couldn’t reach the server. Check your connection and try again.",
   },
   shell: {
     skipToContent: "Skip to main content",

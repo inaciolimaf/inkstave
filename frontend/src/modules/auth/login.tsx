@@ -46,7 +46,7 @@ export function LoginPage() {
         else if (error.status === 429) setFormError(t("login.tooManyAttempts"));
         else setFormError(error.detail);
       } else {
-        setFormError(t("common:state.error"));
+        setFormError(t("common:state.offline"));
       }
     }
   };

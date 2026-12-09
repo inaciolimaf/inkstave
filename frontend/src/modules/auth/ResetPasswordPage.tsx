@@ -58,7 +58,9 @@ function useResetPassword() {
         // Used/unknown token — distinct from an expired one.
         setState({ kind: "invalid" });
       } else {
-        form.setError("password", { message: t("common:state.error") });
+        form.setError("password", {
+          message: error instanceof ApiError ? error.detail : t("common:state.offline"),
+        });
       }
     }
   };

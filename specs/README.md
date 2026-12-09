@@ -189,8 +189,9 @@ the largest change; implement in this order.
 | 120 | `120-overleaf-template-import` — start from a zip downloaded from Overleaf, compatibility report | 🟢 |
 | 121 | `121-git-bridge` — Smart HTTP Git access with personal access tokens | 🟢 |
 | 122 | `122-project-search-replace` — Search and replace across every document of the project | 🟢 |
+| 123 | `123-craft-floor-and-labels` — the craft floor of the frontend standard, plain labels, no dotted meta lines | 🟢 |
 
-**Core roadmap: 60 specs (48 feature 🟢 + 12 refactor 🔧), extended by fix-packs 61–100 and feature specs 101–122.**
+**Core roadmap: 60 specs (48 feature 🟢 + 12 refactor 🔧), extended by fix-packs 61–100 and feature specs 101–123.**
 
 > The roadmap can be extended later (the user may add requirements). New specs continue the numbering. The
 > every-5th refactor cadence applied to specs 01–60; later phases use fix-packs instead.

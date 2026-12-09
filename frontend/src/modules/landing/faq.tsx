@@ -48,15 +48,9 @@ export function Faq() {
                     )}
                   />
                 </button>
-                <div
-                  className={cn(
-                    "grid transition-all duration-300 ease-out",
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <p className="max-w-xl pb-5 text-sm leading-relaxed text-ink-soft">{item.a}</p>
-                  </div>
+                {/* The answer takes its room at once (no height animation); its text settles in. */}
+                <div hidden={!isOpen}>
+                  <p className="faq-settle max-w-xl pb-5 text-sm leading-relaxed text-ink-soft">{item.a}</p>
                 </div>
               </li>
             );

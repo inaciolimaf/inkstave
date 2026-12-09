@@ -43,11 +43,11 @@ function TokenRow({ token, onRevoked }: { token: GitToken; onRevoked: () => void
           {t("git.prefix", { prefix: token.prefix })}
         </p>
         <p className="text-small text-muted-foreground">
-          {t("git.createdOn", { date: formatDate(token.created_at) })} ·{" "}
+          {t("git.createdOn", { date: formatDate(token.created_at) })},{" "}
           {token.last_used_at
             ? t("git.lastUsed", { date: formatDate(token.last_used_at) })
             : t("git.neverUsed")}
-          {token.expires_at ? ` · ${t("git.expires", { date: formatDate(token.expires_at) })}` : ""}
+          {token.expires_at ? `, ${t("git.expires", { date: formatDate(token.expires_at) })}` : ""}
         </p>
       </div>
       <AlertDialog>
@@ -165,7 +165,7 @@ export function GitAccessSection() {
       />
       <div className="mt-8">
         {isPending && <p className="text-body text-muted-foreground">{t("git.loading")}</p>}
-        {isError && <p className="text-body text-error-text">{t("error.generic")}</p>}
+        {isError && <p className="text-body text-error-text">{t("git.loadError")}</p>}
         {data && data.tokens.length === 0 && (
           <p className="text-body text-muted-foreground">{t("git.empty")}</p>
         )}

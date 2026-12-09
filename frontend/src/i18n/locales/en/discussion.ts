@@ -65,6 +65,7 @@ const dict = {
     detached: "Detached comment",
     detachedNotice: "The text this comment was on was removed",
     messageDeleted: "Message deleted",
+    messageDeletedOn: "Message deleted on {{date}}",
     edited: "edited",
     formerMember: "Former member",
     you: "You",

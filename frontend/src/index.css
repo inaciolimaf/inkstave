@@ -23,6 +23,7 @@
     --text-heading: var(--text-heading-base);
     --text-title: 1.5rem;
     --text-figure: 2.25rem;
+    --text-field: 1rem;
   }
 
   /* The agent's conversation reads at the size its reader picked (src/modules/agent/use-text-scale.ts). */
@@ -120,8 +121,36 @@
   * {
     @apply border-border;
   }
+  /* `clip`, never `hidden`: `hidden` makes a scroll container and breaks `position: sticky` below it. */
+  html {
+    overflow-x: clip;
+    color-scheme: light;
+    accent-color: hsl(var(--primary));
+    caret-color: hsl(var(--foreground));
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+  /* The browser's own scrollbars, checkboxes and date pickers follow the theme, not the OS. */
+  html.dark {
+    color-scheme: dark;
+  }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: hsl(var(--focus) / 0.25);
+    color: inherit;
+  }
+  :is(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 0.2em;
   }
   :focus-visible {
     outline: 2px solid hsl(var(--focus));

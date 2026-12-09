@@ -85,7 +85,7 @@ function FeatureCard({
       ref={ref}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
       className={cn(
-        "reveal group flex flex-col overflow-hidden rounded-2xl border border-rule bg-[hsl(36_36%_99%)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_30px_60px_-40px_hsl(var(--ink)/0.5)]",
+        "reveal group flex flex-col overflow-hidden rounded-2xl border border-rule bg-[hsl(36_36%_99%)] p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 motion-reduce:transition-none hover:border-ink/20 hover:shadow-[0_30px_60px_-40px_hsl(var(--ink)/0.5)]",
         className,
       )}
     >
@@ -232,7 +232,7 @@ function HistoryVisual() {
 
 export function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2.5 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-ink-faint">
+    <span className="inline-flex items-center gap-2.5 text-sm font-medium text-ink-soft">
       <span className="h-px w-6 bg-ink-faint/50" />
       {children}
     </span>

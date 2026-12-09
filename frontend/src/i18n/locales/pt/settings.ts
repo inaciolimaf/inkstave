@@ -29,7 +29,7 @@ const dict: Dict = {
   email: {
     title: "E-mail",
     current: "Atual:",
-    pending: "· pendente: {{email}}",
+    pending: "(pendente: {{email}})",
     sentPrefix: "Enviamos um link de confirmação para ",
     sentSuffix: ". A alteração entra em vigor assim que você confirmar.",
     newEmail: "Novo e-mail",
@@ -87,9 +87,10 @@ const dict: Dict = {
     revokeConfirm: "Revogar token",
     cancel: "Cancelar",
     revoked: "Token revogado.",
+    loadError: "Não foi possível carregar seus tokens. Recarregue a página para tentar de novo.",
   },
   error: {
-    generic: "Algo deu errado.",
+    generic: "Não foi possível falar com o servidor. Verifique a conexão e tente novamente.",
   },
   dictionary: {
     title: "Dicionário pessoal",

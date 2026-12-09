@@ -85,7 +85,7 @@ describe("AgentTranscript rendering", () => {
       ],
       onReview,
     );
-    expect(screen.getByText(/main\.tex · 2 hunks/)).toBeInTheDocument();
+    expect(screen.getByText(/main\.tex \(2 hunks\)/)).toBeInTheDocument();
     const review = screen.getByRole("button", { name: /Review changes/ });
     // The composer's send button is the sheet's one solid action (spec 106).
     expect(review).not.toHaveClass("bg-primary");

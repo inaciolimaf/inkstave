@@ -9,10 +9,10 @@ import type { CompileStatus } from "./types";
 
 function statusLine(meta: CompileStatus | null): string | null {
   if (!meta) return null;
-  const parts: string[] = [meta.status];
-  if (meta.duration_ms != null) parts.push(`${(meta.duration_ms / 1000).toFixed(1)}s`);
-  if (meta.exit_code != null) parts.push(i18n.t("preview:status.exit", { code: meta.exit_code }));
-  return parts.join(" · ");
+  const seconds = meta.duration_ms == null ? null : (meta.duration_ms / 1000).toFixed(1);
+  const line = seconds ? i18n.t("preview:status.took", { status: meta.status, seconds }) : meta.status;
+  if (meta.exit_code == null) return line;
+  return `${line} (${i18n.t("preview:status.exit", { code: meta.exit_code })})`;
 }
 
 /**

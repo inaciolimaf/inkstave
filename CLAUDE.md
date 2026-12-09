@@ -204,6 +204,11 @@ the event loop. Every wait has a deadline. Settings come from the cached `get_se
 file is never edited. Modules are imported through their `index.ts`. Every interface string
 goes through i18n, in both languages. Screens must fit 390 px. A new `fontSize` token in `tailwind.config.ts` also goes in
 `frontend/src/lib/utils.ts`, or `cn` drops it as a colour.
+The craft floor of `frontend-standard` is locked by `frontend/tests/craft-floor.test.ts` (spec 123): a field's
+text is `text-field` (16 px) on the phone and the body size from `sm:` up, never `text-small` or `text-body`
+alone, and a size passed to `<Input>` follows the same rule, since `cn` lets it replace the base; no
+`transition-all`, no `100vw`, no label in tracked capitals, no middle dot between facts (a comma, a colon or
+parentheses). An exception goes in the test's `CAPITALS` or `DOTS` with its reason.
 
 ## Tests
 

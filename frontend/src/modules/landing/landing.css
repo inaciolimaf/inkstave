@@ -216,6 +216,17 @@
   animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* An FAQ answer settles in: its room is taken at once, only the text moves. */
+@keyframes faq-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.faq-settle {
+  animation: faq-settle var(--motion-base) var(--ease-out);
+}
+
 /* Collaboration cursor flag that gently bobs. */
 @keyframes cursor-bob {
   0%,
@@ -247,7 +258,8 @@
   .landing-root .pulse-dot,
   .landing-root .caret,
   .landing-root .cursor-bob,
-  .landing-root .rise-in {
+  .landing-root .rise-in,
+  .landing-root .faq-settle {
     animation: none;
   }
 }

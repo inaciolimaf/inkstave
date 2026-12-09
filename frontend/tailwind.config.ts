@@ -3,6 +3,8 @@ import animate from "tailwindcss-animate";
 
 export default {
   darkMode: ["class"],
+  // A hover style only where a pointer can hover, so a tap on a phone does not leave it stuck on.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     container: {
@@ -91,6 +93,8 @@ export default {
         heading: "var(--text-heading)",
         title: "var(--text-title)",
         figure: "var(--text-figure)",
+        // Typed text on the phone: under 16px iOS Safari zooms the page into a focused field.
+        field: "var(--text-field)",
       },
       transitionDuration: {
         fast: "var(--motion-fast)",

@@ -44,7 +44,8 @@ export function ContentPane({
           <EditorPane {...editor} />
         </div>
       </div>
-      <div className="flex min-h-9 items-center gap-2 border-t pl-2 text-small">
+      {/* `relative`: the floating output dock opens above this row, as wide as the pane allows. */}
+      <div className="relative flex min-h-9 items-center gap-2 border-t pl-2 text-small">
         <div ref={statusSlotRef} className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden" />
         <div ref={outputSlotRef} className="shrink-0" />
       </div>

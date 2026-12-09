@@ -418,8 +418,9 @@ Reuse is enforced by lint. Each rule has one allowed file:
 `frontend/src/modules/landing/landing-page.tsx` imports `frontend/src/modules/landing/landing.css` and wraps the
 page in `.landing-root`. All landing tokens (`--paper`, `--ink`, `--rule`) and motion rules are defined under
 that class. The Tailwind utilities that use those tokens, declared in `frontend/tailwind.config.ts`, resolve only
-inside it, so the app shell stays on its own tokens. `frontend/index.html` loads Inter, JetBrains Mono and
-Newsreader from Google Fonts on every page. The landing respects `prefers-reduced-motion`.
+inside it, so the app shell stays on its own tokens. Its faces are self-hosted (see "Fonts" under "Frontend
+standard"). The landing respects `prefers-reduced-motion`; the FAQ answer takes its room at once and its text
+settles in (`faq-settle`), with no height animation (spec 123).
 
 ### Tests
 
@@ -432,7 +433,9 @@ the browser APIs that Radix, CodeMirror and PDF.js expect. Globals are off: ever
   `console.warn` (React act and key warnings, missing accessible descriptions, react-query misuse, missing i18n
   keys). A test that expects a message calls `allowConsole(pattern)`; the permanent allow-list is `ALLOWED` in
   that file, with its reason. Unmounting runs after the guard's check, so a failed test leaves no DOM behind.
-- 196 test files: 189 next to the code in `frontend/src` and 7 in `frontend/tests`.
+- 191 test files: 183 next to the code in `frontend/src` and 8 in `frontend/tests`.
+- `frontend/tests/helpers/sources.ts` reads the stylesheets, sources and class strings of `frontend/src` for the
+  tests that check CSS rules, since Vitest does not process CSS.
 - `frontend/tests/router.test.tsx` runs the real router and providers over `fakeApi` from
   `frontend/tests/helpers/screen.tsx`.
 - `frontend/tests/module-boundaries.test.ts` fails on an import cycle between modules.
@@ -589,6 +592,11 @@ The `frontend-standard` skill applies, with the identity in `specs/106-visual-id
   items show focus with `focus:bg-accent`, and tree rows draw the outline from their focused `treeitem`.
 - **Motion.** Durations are `duration-fast|base|slow`, or `var(--motion-*)` in CodeMirror themes, mirrored in
   `frontend/src/lib/motion.ts`. Reduced motion is global in `frontend/src/index.css`.
+- **Craft floor (spec 123).** Typed text uses the `text-field` token (16 px) on the phone and the body size
+  from `sm:` up, so iOS does not zoom into a field. `color-scheme` follows the theme (`html.dark`), with
+  `accent-color`, `caret-color`, `scrollbar-color` and `::selection` from the palette. Labels are in sentence case,
+  never tracked capitals; facts on one line are joined by a comma, a colon or parentheses, never a middle dot.
+  Tailwind's `hoverOnlyWhenSupported` keeps hover styles off touch screens.
 - **Fonts.** Self-hosted from Fontsource, latin and latin-ext only. `frontend/src/fonts.ts` registers
   Source Sans 3, JetBrains Mono and upright Newsreader; Inter and Newsreader italics load with the landing chunk.
 
@@ -603,4 +611,6 @@ The `frontend-standard` skill applies, with the identity in `specs/106-visual-id
 | `renderScreen` returns only once the lazy route has settled | `frontend/tests/helpers/screen.tsx` |
 | No `100vh`, `h-screen` or `min-h-screen` | `frontend/tests/css-rules.test.ts` |
 | No raw Tailwind hue, no size outside the type tokens | `palette` and `type` groups in `frontend/eslint.config.js` |
+| The craft floor: no `transition-all` or layout transition, no `100vw`, `overflow-x: clip` on `html` and `body`, no side stripe on a rounded box, fields at 16 px on the phone, the browser's surfaces themed, balanced headings, hover only where supported | `frontend/tests/craft-floor.test.ts` |
+| No label in tracked capitals, no middle dot between facts; exceptions listed with a reason (none today) | `frontend/tests/craft-floor.test.ts`, `CAPITALS` and `DOTS` |
 | Axe over every route, both themes, and over the project list and editor with a real project; one `main`, one `h1` | `frontend/e2e/a11y.spec.ts` |

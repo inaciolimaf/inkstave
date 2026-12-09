@@ -24,6 +24,11 @@ document's live text is in the collaboration session, which the workspace does n
 
 ### Frontend standard
 
+**`Button` has no loading state, and a disabled button shows no `not-allowed` cursor.** Screens swap the label
+(`Saving…`) and disable the button while a request runs, so the width can jump, and `disabled:pointer-events-none`
+hides the cursor the craft floor asks for (`frontend-standard`, `references/craft.md`). *Why:* a `loading` prop
+means changing every call site; spec 123 kept to what changes no behaviour.
+
 **An inline review does not survive a reload.** The outcome is stored once, when the last hunk is decided
 (spec 110). Until then the decisions live in this page only: after a reload the proposal shows as pending, and a
 hunk accepted before it is drawn as blocked, since its old lines are gone. *Why:* storing each hunk decision on

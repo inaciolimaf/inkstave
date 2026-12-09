@@ -25,8 +25,8 @@ const common = {
   },
   state: {
     loading: "Carregando…",
-    error: "Algo deu errado. Tente novamente.",
-    empty: "Nada por aqui ainda.",
+    error: "Não foi possível carregar. Tente novamente.",
+    offline: "Não foi possível falar com o servidor. Verifique a conexão e tente novamente.",
   },
   shell: {
     skipToContent: "Pular para o conteúdo principal",

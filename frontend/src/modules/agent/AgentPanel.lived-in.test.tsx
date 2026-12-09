@@ -32,7 +32,7 @@ describe("AgentPanel on a lived-in project", () => {
 
     expect(await screen.findByText("Tighten the introduction.")).toBeInTheDocument();
     expect(screen.getAllByText("Here is a tighter version.").length).toBeGreaterThan(0);
-    expect(screen.getByText("chapters/intro.tex · 1 hunk")).toBeInTheDocument();
+    expect(screen.getByText("chapters/intro.tex (1 hunk)")).toBeInTheDocument();
   });
 
   it("does not create a chat on its own when the project already has one", async () => {

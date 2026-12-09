@@ -44,7 +44,7 @@ export function EmailRequestForm({
       if (error instanceof ApiError && error.status === 429) {
         setFormError(t("login.tooManyAttempts"));
       } else {
-        setFormError(t("common:state.error"));
+        setFormError(error instanceof ApiError ? error.detail : t("common:state.offline"));
       }
     }
   };

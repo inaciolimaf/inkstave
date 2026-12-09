@@ -67,7 +67,7 @@ function VersionRow({
       </div>
       <div className="mt-1 flex items-center justify-between gap-2">
         <span className="text-small tabular-nums text-muted-foreground">
-          v{version.version} · {t("timeline.changes", { count: version.opCount })}
+          v{version.version}, {t("timeline.changes", { count: version.opCount })}
         </span>
         <HistoryLabels
           version={version.version}

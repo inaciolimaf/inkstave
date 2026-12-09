@@ -82,7 +82,7 @@ export function CompileOutputDock({
   meta: CompileStatus | null;
 }) {
   return (
-    <div className={floating ? "relative flex shrink-0 flex-col" : "flex flex-col border-t"}>
+    <div className={floating ? "flex shrink-0 flex-col" : "flex flex-col border-t"}>
       <div className="flex items-center gap-1 px-2">
         <CollapseButton dock={dock} />
         <OutputTabs dock={dock} />
@@ -96,7 +96,7 @@ export function CompileOutputDock({
           id="compile-output-panels"
           className={
             floating
-              ? "absolute bottom-full right-1 z-30 mb-1 w-[min(32rem,calc(100vw-0.5rem))] rounded-md border border-control-edge bg-popover shadow-lg"
+              ? "absolute bottom-full right-1 z-30 mb-1 w-[min(32rem,calc(100%-0.5rem))] rounded-md border border-control-edge bg-popover shadow-lg"
               : undefined
           }
         >

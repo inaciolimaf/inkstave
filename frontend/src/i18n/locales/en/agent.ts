@@ -102,15 +102,15 @@ const dict = {
     },
     messages: {
       cancelled: "Run cancelled.",
-      agent_rate_limited: "You’ve hit the agent rate limit. Please try again shortly.",
-      rate_limited: "You’ve hit a usage limit. Please try again shortly.",
+      agent_rate_limited: "You’ve hit the agent rate limit. Try again in a minute.",
+      rate_limited: "You’ve hit a usage limit. Try again in a minute.",
       agent_budget_exceeded: "This run reached the token or cost budget.",
       budget_exceeded: "This run would exceed the token budget.",
       llm_error: "The AI service is temporarily unavailable.",
-      internal: "The agent run failed. Please try again.",
+      internal: "The agent run failed. Try again.",
       timeout:
         "The run took too long and was stopped. Try a smaller task — e.g. one file or section at a time.",
-      generic: "Something went wrong.",
+      generic: "The agent stopped",
       connectionLost: "Connection lost.",
       message_too_long:
         "Your message is over the {{limit}}-character limit. Shorten it, or ask the agent to read the file instead of pasting it.",
@@ -136,8 +136,8 @@ const dict = {
       propose_move: "Proposed a move",
     },
     proposedChanges: "Proposed changes",
-    hunkLine_one: "{{path}} · {{count}} hunk",
-    hunkLine_other: "{{path}} · {{count}} hunks",
+    hunkLine_one: "{{path}} ({{count}} hunk)",
+    hunkLine_other: "{{path}} ({{count}} hunks)",
     reviewChanges: "Review changes",
     reviewChangesCount: "Review changes ({{count}})",
     diffStatus: {

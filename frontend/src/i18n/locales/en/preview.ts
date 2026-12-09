@@ -18,14 +18,15 @@ const dict = {
   },
   status: {
     exit: "exit {{code}}",
+    took: "{{status}} in {{seconds}}\u00a0s",
   },
   errorState: {
     failureTitle: "Compilation failed",
     failureMessage: "Your document didn’t compile. Check the log for the LaTeX errors.",
     timeoutTitle: "Compilation timed out",
     timeoutMessage: "The compile took too long and was stopped. Simplify the document or try again.",
-    errorTitle: "Something went wrong",
-    errorMessage: "The compile couldn’t be completed due to a system error.",
+    errorTitle: "The compiler failed",
+    errorMessage: "The fault is on the server, not in your document. Try again in a moment.",
     viewLog: "View log",
     tryAgain: "Try again",
   },

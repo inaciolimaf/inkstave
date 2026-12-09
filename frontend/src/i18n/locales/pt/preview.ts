@@ -20,6 +20,7 @@ const dict: Dict = {
   },
   status: {
     exit: "saída {{code}}",
+    took: "{{status}} em {{seconds}}\u00a0s",
   },
   errorState: {
     failureTitle: "Falha na compilação",
@@ -27,8 +28,8 @@ const dict: Dict = {
     timeoutTitle: "A compilação expirou",
     timeoutMessage:
       "A compilação demorou demais e foi interrompida. Simplifique o documento ou tente novamente.",
-    errorTitle: "Algo deu errado",
-    errorMessage: "A compilação não pôde ser concluída devido a um erro do sistema.",
+    errorTitle: "O compilador falhou",
+    errorMessage: "A falha é do servidor, não do seu documento. Tente de novo em instantes.",
     viewLog: "Ver registro",
     tryAgain: "Tentar novamente",
   },

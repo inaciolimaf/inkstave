@@ -63,7 +63,7 @@ export function SearchControls({
           title={`${t("query")} (${t("shortcut")})`}
           spellCheck={false}
           aria-invalid={state.error !== null}
-          className="h-8 min-w-0 flex-1 font-mono text-small"
+          className="h-8 min-w-0 flex-1 font-mono text-field sm:text-small"
         />
         <OptionToggles state={state} />
       </div>
@@ -75,7 +75,7 @@ export function SearchControls({
           aria-label={t("replacement")}
           placeholder={t("replacementPlaceholder")}
           spellCheck={false}
-          className="h-8 font-mono text-small"
+          className="h-8 font-mono text-field sm:text-small"
         />
       )}
     </div>

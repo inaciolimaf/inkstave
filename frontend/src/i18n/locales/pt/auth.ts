@@ -9,7 +9,7 @@ const dict: Dict = {
     noAccount: "Não tem conta?",
     createOne: "Criar uma",
     invalidCredentials: "Email ou senha inválidos.",
-    tooManyAttempts: "Muitas tentativas. Tente novamente mais tarde.",
+    tooManyAttempts: "Muitas tentativas. Espere um minuto e tente de novo.",
     forgotPassword: "Esqueceu a senha?",
     magicLink: "Receber um link de acesso por email",
     resend: "Não recebeu o email de verificação?",

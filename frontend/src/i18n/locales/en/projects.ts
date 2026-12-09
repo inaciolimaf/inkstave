@@ -112,8 +112,8 @@ const dict = {
       zip_symlink: "This archive contains symbolic links and was rejected.",
       invalid_zip: "This file is not a valid .zip archive.",
       zip_empty: "This archive has no importable files.",
-      upload_failed: "The upload failed. Please try again.",
-      generic: "The import failed. Please try again.",
+      upload_failed: "The upload failed. Try again.",
+      generic: "The import failed. Try again.",
     },
   },
   template: {

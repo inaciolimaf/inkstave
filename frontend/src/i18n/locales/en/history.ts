@@ -41,7 +41,7 @@ const dict = {
     action: "Restore",
     restoring: "Restoring…",
     success: "Restored to version {{version}}; created version {{newVersion}}.",
-    error: "Restore failed. Please try again.",
+    error: "Restore failed. Try again.",
   },
   toast: {
     addLabelFailed: "Couldn’t add the label.",

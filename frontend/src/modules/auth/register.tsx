@@ -53,7 +53,7 @@ function useRegisterForm() {
           setFormError(error.detail);
         }
       } else {
-        setFormError(t("common:state.error"));
+        setFormError(t("common:state.offline"));
       }
     }
   };

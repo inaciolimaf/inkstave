@@ -167,7 +167,7 @@ function DiffCard({ phase }: { phase: DemoState["phase"] }) {
     <div className="rise-in overflow-hidden rounded-lg border border-rule bg-[hsl(36_30%_99%)]">
       <div className="flex items-center justify-between border-b border-rule/80 px-2.5 py-1.5 text-[0.68rem] text-ink-faint">
         <span className="font-mono">main.tex</span>
-        <span>1 hunk · +2 −3</span>
+        <span>1 hunk (+2 −3)</span>
       </div>
       <pre className="overflow-x-auto px-2.5 py-2 font-mono text-[0.66rem] leading-relaxed">
         {ABSTRACT_BEFORE.map((l, i) => (
@@ -186,7 +186,7 @@ function DiffCard({ phase }: { phase: DemoState["phase"] }) {
       <div className="flex items-center gap-1.5 border-t border-rule/80 px-2.5 py-2">
         <span
           className={cn(
-            "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[0.7rem] font-medium transition-all",
+            "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[0.7rem] font-medium transition-[transform,background-color,color] motion-reduce:transition-none",
             phase === "applying"
               ? "scale-95 bg-[hsl(var(--ink-added-solid))] text-[hsl(var(--on-accent))]"
               : "bg-ink text-paper",

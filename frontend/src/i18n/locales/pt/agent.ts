@@ -112,7 +112,7 @@ const dict: Dict = {
       internal: "A execução do agente falhou. Tente novamente.",
       timeout:
         "A execução demorou demais e foi interrompida. Tente uma tarefa menor — por exemplo, um arquivo ou seção por vez.",
-      generic: "Algo deu errado.",
+      generic: "O agente parou",
       connectionLost: "Conexão perdida.",
       message_too_long:
         "Sua mensagem passa do limite de {{limit}} caracteres. Encurte o texto ou peça ao agente para ler o arquivo em vez de colá-lo.",
@@ -138,8 +138,8 @@ const dict: Dict = {
       propose_move: "Propôs mover",
     },
     proposedChanges: "Mudanças propostas",
-    hunkLine_one: "{{path}} · {{count}} hunk",
-    hunkLine_other: "{{path}} · {{count}} hunks",
+    hunkLine_one: "{{path}} ({{count}} hunk)",
+    hunkLine_other: "{{path}} ({{count}} hunks)",
     reviewChanges: "Revisar mudanças",
     reviewChangesCount: "Revisar mudanças ({{count}})",
     diffStatus: {

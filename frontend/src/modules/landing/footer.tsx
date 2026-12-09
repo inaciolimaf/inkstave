@@ -110,9 +110,7 @@ export function LandingFooter() {
 
           {COLUMNS.map((col) => (
             <div key={col.headingKey}>
-              <h3 className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink-faint">
-                {t(col.headingKey)}
-              </h3>
+              <h3 className="text-sm font-semibold text-ink">{t(col.headingKey)}</h3>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.key}>

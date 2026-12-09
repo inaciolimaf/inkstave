@@ -16,7 +16,7 @@ describe("PreviewErrorState", () => {
   it.each([
     ["failure", "Compilation failed"],
     ["timeout", "Compilation timed out"],
-    ["error", "Something went wrong"],
+    ["error", "The compiler failed"],
   ] as const)("renders the %s outcome title", (outcome, title) => {
     render(<PreviewErrorState outcome={outcome} onViewLog={vi.fn()} onRetry={vi.fn()} />);
     expect(screen.getByRole("alert")).toHaveTextContent(title);

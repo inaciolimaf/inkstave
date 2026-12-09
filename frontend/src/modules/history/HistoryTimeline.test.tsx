@@ -61,7 +61,7 @@ describe("HistoryTimeline", () => {
   it("renders versions with author + a relative timestamp (AC1, AC3)", async () => {
     api.listVersions.mockResolvedValue(page([v(3), v(2)], { hasMore: false }));
     render();
-    expect(await screen.findByText("v3 · 2 changes")).toBeInTheDocument();
+    expect(await screen.findByText("v3, 2 changes")).toBeInTheDocument();
     expect(screen.getAllByText("Ada Lovelace")).toHaveLength(2);
   });
 
@@ -76,7 +76,7 @@ describe("HistoryTimeline", () => {
     render();
     const loadMore = await screen.findByRole("button", { name: "Load more" });
     await userEvent.click(loadMore);
-    await waitFor(() => expect(screen.getByText("v1 · 2 changes")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("v1, 2 changes")).toBeInTheDocument());
     expect(screen.queryByRole("button", { name: "Load more" })).toBeNull();
     expect(api.listVersions).toHaveBeenCalledWith("p1", "d1", { before: 2, limit: 50 });
   });

@@ -97,7 +97,7 @@ function MessageItem({
   if (message.deleted) {
     return (
       <li className="text-small italic text-muted-foreground">
-        {t("comments.messageDeleted")} · {formatDateTime(message.created_at)}
+        {t("comments.messageDeletedOn", { date: formatDateTime(message.created_at) })}
       </li>
     );
   }
@@ -109,7 +109,7 @@ function MessageItem({
           <AuthorName message={message} meId={meId} />
         </span>
         <time dateTime={message.created_at}>{formatDateTime(message.created_at)}</time>
-        {message.edited_at && <span>· {t("comments.edited")}</span>}
+        {message.edited_at && <span>({t("comments.edited")})</span>}
       </div>
       {editing ? (
         <MessageEditor
@@ -230,7 +230,7 @@ export function ThreadView({
       </button>
       {detached && (
         <p className="rounded bg-warning-soft px-2 py-1 text-small text-warning-text">
-          <span className="font-medium">{t("comments.detached")}</span> · {t("comments.detachedNotice")}
+          <span className="font-medium">{t("comments.detached")}</span>: {t("comments.detachedNotice")}.
         </p>
       )}
       <ul className="space-y-3" aria-label={t("comments.thread.messages")}>

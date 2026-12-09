@@ -30,7 +30,7 @@ describe("QueryView", () => {
 
   it("treats a settled query without data as an error", () => {
     render(<QueryView query={query}>{() => <p>Data</p>}</QueryView>);
-    expect(screen.getByRole("alert")).toHaveTextContent("Something went wrong. Please try again.");
+    expect(screen.getByRole("alert")).toHaveTextContent("This couldn’t be loaded. Try again.");
   });
 
   it("renders the data", () => {

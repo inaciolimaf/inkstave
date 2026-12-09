@@ -51,7 +51,8 @@ describe("LogPanel", () => {
     expect(screen.getByRole("region", { name: "Compile log" })).toHaveTextContent(
       "! Undefined control sequence.",
     );
-    expect(screen.getByText("failure · 2.5s · exit 1")).toBeInTheDocument();
+    // The unit is joined by a no-break space, which the text matcher normalises to a plain one.
+    expect(screen.getByText(/^failure in 2\.5\ss \(exit 1\)$/)).toBeInTheDocument();
   });
 
   it("copies the log to the clipboard", async () => {

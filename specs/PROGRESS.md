@@ -19,6 +19,7 @@ order, then tick it. Specs 01–108 are already implemented.
 - [x] 120-overleaf-template-import
 - [x] 121-git-bridge
 - [x] 122-project-search-replace
+- [x] 123-craft-floor-and-labels
 
 ## Done
 

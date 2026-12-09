@@ -26,7 +26,7 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div ref={copy} className="reveal mx-auto max-w-3xl text-center">
-          <span className="mb-6 inline-flex items-center gap-2.5 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink-faint">
+          <span className="mb-6 inline-flex items-center gap-2.5 text-sm font-medium text-ink-soft">
             <span className="h-px w-6 bg-ink-faint/50" />
             {t("hero.eyebrow")}
             <span className="h-px w-6 bg-ink-faint/50" />
@@ -45,7 +45,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               to={startHref}
-              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-ink px-7 text-sm font-medium text-paper shadow-[0_12px_30px_-12px_hsl(var(--ink)/0.6)] transition-all hover:bg-ink/90 hover:shadow-[0_16px_36px_-12px_hsl(var(--ink)/0.7)] sm:w-auto"
+              className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-md bg-ink px-7 text-sm font-medium text-paper shadow-[0_12px_30px_-12px_hsl(var(--ink)/0.6)] transition-colors hover:bg-ink/90 hover:shadow-[0_16px_36px_-12px_hsl(var(--ink)/0.7)] sm:w-auto"
             >
               {startLabel}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

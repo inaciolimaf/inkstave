@@ -67,6 +67,24 @@ describe("LoginPage", () => {
     expect(await screen.findByText("Invalid email or password.")).toBeInTheDocument();
   });
 
+  it("says the server could not be reached when the network fails, not a generic error", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url.endsWith("/auth/login")) throw new TypeError("Failed to fetch");
+        return mockResponse(200, {});
+      }),
+    );
+    const user = userEvent.setup();
+    renderLogin();
+    await user.type(screen.getByLabelText("Email"), "a@b.com");
+    await user.type(screen.getByLabelText("Password"), "secret123");
+    await user.click(screen.getByRole("button", { name: /sign in/i }));
+    expect(
+      await screen.findByText("Couldn’t reach the server. Check your connection and try again."),
+    ).toBeInTheDocument();
+  });
+
   it("logs in and redirects home on success", async () => {
     vi.stubGlobal(
       "fetch",

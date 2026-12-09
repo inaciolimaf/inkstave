@@ -89,7 +89,7 @@ function EditorBody({
         aria-label={t("equation.fallbackLabel")}
         value={latex}
         onChange={(event) => onChange(event.target.value)}
-        className="font-mono text-small"
+        className="font-mono text-field sm:text-small"
       />
     );
   }

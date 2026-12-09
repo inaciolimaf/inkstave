@@ -34,7 +34,7 @@ function ColumnHead({ column, index, update }: { column: TableColumn; index: num
           onChange={(event) =>
             update((draft) => setColumn(draft, index, { align: event.target.value as ColumnAlign }))
           }
-          className="h-8 rounded border bg-background px-1 text-small"
+          className="h-8 rounded border bg-background px-1 text-field sm:text-small"
         >
           {ALIGNS.map((align) => (
             <option key={align} value={align}>
@@ -47,7 +47,7 @@ function ColumnHead({ column, index, update }: { column: TableColumn; index: num
             aria-label={t("table.columnWidth", { column: number })}
             value={column.width}
             onChange={(event) => update((draft) => setColumn(draft, index, { width: event.target.value }))}
-            className="h-8 text-small"
+            className="h-8 text-field sm:text-small"
           />
         )}
         <Button
@@ -112,7 +112,7 @@ export function TableGrid({ draft, update }: { draft: TableDraft; update: Update
                     value={value}
                     onChange={(event) => update((current) => setCell(current, r, c, event.target.value))}
                     onPaste={(event) => pasteCells(event, r, c, update)}
-                    className="h-8 min-w-24 text-small"
+                    className="h-8 min-w-24 text-field sm:text-small"
                   />
                 </td>
               ))}

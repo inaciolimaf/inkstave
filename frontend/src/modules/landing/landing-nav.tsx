@@ -30,7 +30,7 @@ export function LandingNav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled ? "border-b border-rule/80 bg-paper/85 backdrop-blur-md" : "border-b border-transparent",
       )}
     >
@@ -47,7 +47,7 @@ export function LandingNav() {
                 className="group relative text-sm text-ink-soft transition-colors hover:text-ink"
               >
                 {t(l.key)}
-                <span className="absolute -bottom-1 left-0 h-px w-0 bg-ink transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-300 group-hover:scale-x-100 motion-reduce:transition-none" />
               </a>
             </li>
           ))}
